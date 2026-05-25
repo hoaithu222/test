@@ -1,0 +1,44 @@
+{
+  "name": "cellphones-automation-testing",
+  "version": "1.0.0",
+  "description": "Automation Testing — CellphoneS.com.vn | Playwright + JavaScript | Nhóm 4 C203",
+  "type": "module",
+  "scripts": {
+
+    "test":           "playwright test",
+    "test:open":      "playwright test; node scripts/dashboard.js",
+    "test:fast":      "cross-env FAST=true playwright test --reporter=list",
+    "test:ci":        "cross-env CI=true playwright test",
+    "test:debug":     "playwright test --debug",
+
+    "ui":             "playwright test --ui",
+
+    "test:search":    "playwright test tests/01-search.spec.js",
+    "test:filter":    "playwright test tests/02-filter.spec.js",
+    "test:sort":      "playwright test tests/03-sort.spec.js",
+    "test:detail":    "playwright test tests/04-product-detail.spec.js",
+    "test:cart":      "playwright test tests/05-cart.spec.js",
+
+    "run:search":     "playwright test tests/01-search.spec.js; node scripts/dashboard.js",
+    "run:filter":     "playwright test tests/02-filter.spec.js; node scripts/dashboard.js",
+    "run:sort":       "playwright test tests/03-sort.spec.js; node scripts/dashboard.js",
+    "run:detail":     "playwright test tests/04-product-detail.spec.js; node scripts/dashboard.js",
+    "run:cart":       "playwright test tests/05-cart.spec.js; node scripts/dashboard.js",
+
+    "report":         "playwright show-report",
+    "report:dashboard": "node scripts/dashboard.js",
+    "report:word":    "node doc/generate-report.js",
+
+    "clean":          "node -e \"import('fs').then(({rmSync})=>{['playwright-report','test-results','screenshots'].forEach(d=>{try{rmSync(d,{recursive:true,force:true})}catch{}});console.log('Cleaned')})\""
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "cross-env": "^10.1.0",
+    "docx": "^9.6.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Nhóm 4 — C203 | Vũ Thị Hoài Thu, Đặng Quang Ninh, Trương Quang Hợp",
+  "license": "MIT"
+}

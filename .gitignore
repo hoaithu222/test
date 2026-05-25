@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Playwright outputs
+playwright-report/
+test-results/
+.playwright/
+
+# Screenshots (auto-generated)
+screenshots/*.png
+screenshots/*.jpg
+!screenshots/.gitkeep
+
+# Videos (auto-generated)
+videos/
+
+# Environment variables (sensitive)
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*

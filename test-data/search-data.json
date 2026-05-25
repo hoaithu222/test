@@ -1,0 +1,64 @@
+{
+  "_comment": "Du lieu test cho chuc nang Tim kiem (01-search.spec.js)",
+  "_website": "cellphones.com.vn",
+  "_lastUpdated": "2025-05-11",
+
+  "valid": {
+    "keyword": "iPhone 15",
+    "expectedMinResults": 1,
+    "expectedUrlPattern": "iphone|tim-kiem",
+    "description": "Tu khoa hop le — co ket qua tra ve"
+  },
+
+  "vietnamese": {
+    "keyword": "điện thoại",
+    "expectedMinResults": 1,
+    "description": "Tu khoa tieng Viet co dau — kiem tra encoding"
+  },
+
+  "short": {
+    "keyword": "sam",
+    "minLength": 3,
+    "expectedBehavior": "autocomplete_dropdown",
+    "description": "Tu khoa ngan 3 ky tu — kich hoat goi y tu dong"
+  },
+
+  "noResult": {
+    "keyword": "xyzabc123notexist",
+    "expectedCount": 0,
+    "expectedBehavior": "empty_message",
+    "description": "Tu khoa khong co ket qua — hien thong bao"
+  },
+
+  "empty": {
+    "keyword": "",
+    "expectedBehavior": "no_crash",
+    "description": "O tim kiem rong — khong crash"
+  },
+
+  "whitespace": {
+    "keyword": "   ",
+    "expectedBehavior": "treated_as_empty",
+    "description": "Chi khoang trang — xu ly nhu o trong"
+  },
+
+  "xss": {
+    "keyword": "<script>alert('XSS')</script>",
+    "expectedBehavior": "sanitized",
+    "shouldTriggerAlert": false,
+    "description": "XSS payload — khong duoc thuc thi script"
+  },
+
+  "sql": {
+    "keyword": "' OR 1=1 --",
+    "expectedBehavior": "safe",
+    "shouldShowDbError": false,
+    "description": "SQL injection — khong hien loi database"
+  },
+
+  "longText": {
+    "keyword": "iPhone Samsung Xiaomi Oppo Nokia LG Sony Motorola Huawei OnePlus Realme Vivo ASUS",
+    "expectedBehavior": "handled_gracefully",
+    "description": "Tu khoa rat dai — xu ly binh thuong"
+  }
+}
